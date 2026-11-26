@@ -144,6 +144,7 @@ deps=(
   libxkbcommon-x11-dev
   libxkbfile-dev
   lxmenu-data
+  libxpresent-dev
   libxrandr-dev
   libxss-dev
   libxtst-dev

@@ -7,11 +7,11 @@
 
 # ELLUMINATE.SH only supports Jammy Jellyfish. It does not support other Ubuntu releases or
 # non-Ubuntu distributions. It handles downloading, configuring, and building everything
-# necessary to enjoy the latest version of this unique environment. You can update your
-# Enlightenment desktop at any time, so there's no need to wait for the release of
-# new DEB packages. The programs are also better suited to your hardware. You can
-# even collaborate with the developers by reporting bugs, submitting patches,
-# and improving translations.
+# necessary to enjoy the latest version of this unique environment.
+# Once installed, you can update your Enlightenment desktop at any time, so there's no need
+# to wait for new DEB packages to be released. Locally compiled programs are better suited
+# to your hardware. Working directly with the sources also enables collaboration with
+# developers through bug reporting, patch submission, and translation improvement.
 
 # Optional: Additional steps may be taken to achieve optimal results.
 # Please refer to the comments of the build_plain() function.

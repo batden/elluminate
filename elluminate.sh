@@ -61,6 +61,7 @@ snin="sudo ninja -C build install"
 smil="sudo make install"
 distro=$(lsb_release -sc)
 mson=1.10.1-1ubuntu2_all
+wld_pcols=1.47-1_all
 ddctl=3.0.2
 
 # --- Build dependencies, recommended and script-related packages ---
@@ -157,7 +158,6 @@ deps=(
   texlive-font-utils
   unity-greeter-badges
   valgrind
-  wayland-protocols
   wmctrl
   xdotool
   xwayland
@@ -794,6 +794,27 @@ chk_mn() {
   fi
 }
 
+chk_wld_pcols() {
+  installed_wld_pcols_ver=$(dpkg-query -W -f='${Version}' wayland-protocols 2>/dev/null || true)
+
+  if [ "$installed_wld_pcols_ver" = "1.47-1" ]; then
+    return
+  fi
+
+  if [ -z "$installed_wld_pcols_ver" ]; then
+    printf "\n$bold%s $off%s\n\n" "Installing the recommended version of the wayland-protocols package..."
+  else
+    printf "\n$bold%s $off%s\n\n" "Updating Wayland Protocols to the recommended version..."
+  fi
+
+  sleep 1
+  cd "$dldir"
+  wget "https://launchpadlibrarian.net/837838611/wayland-protocols_$wld_pcols.deb"
+  sudo dpkg -i "wayland-protocols_$wld_pcols.deb"
+  rm "wayland-protocols_$wld_pcols.deb"
+  cd "$HOME"
+}
+
 chk_ddctl() {
   if [ -d "$esrc/ddcutil-3.0.0" ] || [ -d "$esrc/ddcutil-3.0.1" ]; then
     printf "\n$bold%s $off%s\n" "Updating ddcutil..."
@@ -1003,6 +1024,7 @@ main() {
   chk_pv
   chk_sl
   chk_mn
+  chk_wld_pcols
   lo
   and_behold
 }

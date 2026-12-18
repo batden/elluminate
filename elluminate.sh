@@ -36,9 +36,6 @@
 # --- Uncomment the following line if you want the script to output in C locale. ---
 #export LANG=C
 
-# --- Call the companion script ---
-source "$HOME"/.elluminate/myconfig.sh
-
 # --- Color and formatting ---
 green_bright="\e[1;38;5;118m"
 magenta_bright="\e[1;38;5;201m"

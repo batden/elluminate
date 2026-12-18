@@ -36,6 +36,9 @@
 # --- Uncomment the following line if you want the script to output in C locale. ---
 #export LANG=C
 
+# --- Call the companion script ---
+source "$HOME"/.elluminate/myconfig.sh
+
 # --- Color and formatting ---
 green_bright="\e[1;38;5;118m"
 magenta_bright="\e[1;38;5;201m"
@@ -304,11 +307,63 @@ cnt_dir() {
   esac
 }
 
-# --- Error handler ---
+# --- Error handlers ---
 mng_err() {
   printf "\n$red_bright%s $off%s\n\n" "BUILD ERROR——TRY AGAIN LATER."
   beep_exit
   exit 1
+}
+
+mng_err_x11() {
+  if [ $? = 1 ]; then
+    printf "\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
+    beep_attention
+    rm -rf build/
+    meson setup build -Dbuildtype=release \
+      -Dnative-arch-optimization=true \
+      -Dfb=true \
+      -Dharfbuzz=true \
+      -Dlua-interpreter=lua \
+      -Delua=true \
+      -Dbindings=lua,cxx \
+      -Devas-loaders-disabler=jxl \
+      -Dglib=true \
+      -Dopengl=full \
+      -Ddrm=false \
+      -Dwl=false \
+      -Dbuild-tests=false \
+      -Ddocs=false \
+      -Dpipewire=false
+    ninja -C build || mng_err
+    $snin
+    sudo ldconfig
+  fi
+}
+
+mng_err_wld() {
+  if [ $? = 1 ]; then
+    printf "\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
+    beep_attention
+    rm -rf build/
+    meson setup build -Dbuildtype=release \
+        -Dnative-arch-optimization=true \
+        -Dfb=true \
+        -Dharfbuzz=true \
+        -Dlua-interpreter=lua \
+        -Delua=true \
+        -Dbindings=lua,cxx \
+        -Devas-loaders-disabler=jxl \
+        -Dglib=true \
+        -Dopengl=es-egl \
+        -Ddrm=true \
+        -Dwl=true \
+        -Dbuild-tests=false \
+        -Ddocs=false \
+        -Dpipewire=false
+    ninja -C build || mng_err
+    $snin
+    sudo ldconfig
+  fi
 }
 
 # --- Backup Enlightenment and Terminology settings ---
@@ -469,7 +524,7 @@ rebuild_optim() {
         -Dbuild-tests=false \
         -Ddocs=false \
         -Dpipewire=false
-      ninja -C build || mng_err
+      ninja -C build || mng_err_x11
       ;;
     enlightenment)
       sudo chown "$USER" build/.ninja*
@@ -549,7 +604,7 @@ rebuild_wayld() {
         -Dbuild-tests=false \
         -Ddocs=false \
         -Dpipewire=false
-      ninja -C build || mng_err
+      ninja -C build || mng_err_wld
       ;;
     enlightenment)
       sudo chown "$USER" build/.ninja*

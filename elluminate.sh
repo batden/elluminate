@@ -430,7 +430,6 @@ rebuild_optim() {
 
   bin_deps
   e_tokens
-  chk_ddctl
 
   cd "$esrc/rlottie"
   printf "\n$bold%s $off%s\n\n" "Updating rlottie..."
@@ -511,7 +510,6 @@ rebuild_wayld() {
 
   bin_deps
   e_tokens
-  chk_ddctl
 
   cd "$esrc/rlottie"
   printf "\n$bold%s $off%s\n\n" "Updating rlottie..."
@@ -1025,6 +1023,7 @@ main() {
   chk_sl
   chk_mn
   chk_wld_pcols
+  chk_ddctl
   lo
   and_behold
 }

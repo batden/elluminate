@@ -312,10 +312,12 @@ mng_err() {
 }
 
 mng_err_x11() {
-  if [ $? = 1 ]; then
-    printf "\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
+  local previous_status=$?
+  rm -rf -- build/
+  if [ "$previous_status" = 1 ]; then
+    printf "\n\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
     beep_attention
-    rm -rf build/
+    sleep 2
     meson setup build -Dbuildtype=release \
       -Dnative-arch-optimization=true \
       -Dfb=true \
@@ -338,8 +340,10 @@ mng_err_x11() {
 }
 
 mng_err_wld() {
-  if [ $? = 1 ]; then
-    printf "\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
+  local previous_status=$?
+  rm -rf -- build/
+  if [ "$previous_status" = 1 ]; then
+    printf "\n\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
     beep_attention
     rm -rf build/
     meson setup build -Dbuildtype=release \

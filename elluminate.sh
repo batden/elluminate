@@ -341,7 +341,7 @@ mng_err_x11() {
 }
 
 mng_err_wld() {
-  if [ "$?" = 1 ]; then
+  if [ "$?" -eq 1 ]; then
     printf "\n\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
     beep_attention
     sleep 2

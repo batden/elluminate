@@ -327,7 +327,7 @@ mng_err_x11() {
       -Dbindings=lua,cxx \
       -Devas-loaders-disabler=jxl \
       -Dglib=true \
-      -Dopengl=full \
+      -Dopengl=es-egl \
       -Ddrm=false \
       -Dwl=false \
       -Dbuild-tests=false \
@@ -520,7 +520,7 @@ rebuild_optim() {
         -Dbindings=lua,cxx \
         -Devas-loaders-disabler=jxl \
         -Dglib=true \
-        -Dopengl=full \
+        -Dopengl=es-egl \
         -Ddrm=false \
         -Dwl=false \
         -Dbuild-tests=false \

@@ -312,12 +312,12 @@ mng_err() {
 }
 
 mng_err_x11() {
-  local previous_status=$?
-  rm -rf -- build/
-  if [ "$previous_status" = 1 ]; then
+  if [ "$?" -eq 1 ]; then
     printf "\n\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
     beep_attention
     sleep 2
+    rm -rf -- build/
+
     meson setup build -Dbuildtype=release \
       -Dnative-arch-optimization=true \
       -Dfb=true \
@@ -333,6 +333,7 @@ mng_err_x11() {
       -Dbuild-tests=false \
       -Ddocs=false \
       -Dpipewire=false
+
     ninja -C build || mng_err
     $snin
     sudo ldconfig
@@ -340,27 +341,28 @@ mng_err_x11() {
 }
 
 mng_err_wld() {
-  local previous_status=$?
-  rm -rf -- build/
-  if [ "$previous_status" = 1 ]; then
+  if [ $? = 1 ]; then
     printf "\n\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
     beep_attention
     sleep 2
+    rm -rf -- build/
+
     meson setup build -Dbuildtype=release \
-        -Dnative-arch-optimization=true \
-        -Dfb=true \
-        -Dharfbuzz=true \
-        -Dlua-interpreter=lua \
-        -Delua=true \
-        -Dbindings=lua,cxx \
-        -Devas-loaders-disabler=jxl \
-        -Dglib=true \
-        -Dopengl=es-egl \
-        -Ddrm=true \
-        -Dwl=true \
-        -Dbuild-tests=false \
-        -Ddocs=false \
-        -Dpipewire=false
+      -Dnative-arch-optimization=true \
+      -Dfb=true \
+      -Dharfbuzz=true \
+      -Dlua-interpreter=lua \
+      -Delua=true \
+      -Dbindings=lua,cxx \
+      -Devas-loaders-disabler=jxl \
+      -Dglib=true \
+      -Dopengl=es-egl \
+      -Ddrm=true \
+      -Dwl=true \
+      -Dbuild-tests=false \
+      -Ddocs=false \
+      -Dpipewire=false
+
     ninja -C build || mng_err
     $snin
     sudo ldconfig
@@ -476,7 +478,8 @@ build_plain() {
 
     beep_attention
     $snin
-    sudo ldconfig
+    # Running ldconfig to update shared library cache; errors are unlikely but can be safely ignored.
+    sudo ldconfig || true
   done
 }
 

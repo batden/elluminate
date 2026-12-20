@@ -341,7 +341,7 @@ mng_err_x11() {
 }
 
 mng_err_wld() {
-  if [ $? = 1 ]; then
+  if [ "$?" = 1 ]; then
     printf "\n\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
     beep_attention
     sleep 2
@@ -376,7 +376,6 @@ e_bkp() {
     mkdir -p "$docdir/ebackups/e_$tstamp" "$docdir/ebackups/eterm_$tstamp" 2>/dev/null || true
     cp -aR "$HOME/.elementary" "$HOME/.e" "$docdir/ebackups/e_$tstamp" 2>/dev/null || true
     cp -aR "$HOME/.config/terminology" "$docdir/ebackups/eterm_$tstamp" 2>/dev/null || true
-
     sleep 2
 
   # Timestamp: See the date man page to convert epoch to a human-readable date
@@ -478,8 +477,7 @@ build_plain() {
 
     beep_attention
     $snin
-    # Running ldconfig to update shared library cache; errors are unlikely but can be safely ignored.
-    sudo ldconfig || true
+    sudo ldconfig
   done
 }
 

@@ -345,7 +345,7 @@ mng_err_wld() {
   if [ "$previous_status" = 1 ]; then
     printf "\n\n$orange_bright%s $off%s\n\n" "TRYING TO FIX THE ISSUE..."
     beep_attention
-    rm -rf build/
+    sleep 2
     meson setup build -Dbuildtype=release \
         -Dnative-arch-optimization=true \
         -Dfb=true \
